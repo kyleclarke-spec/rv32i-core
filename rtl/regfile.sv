@@ -26,8 +26,8 @@ module regfile (
 
     //Read: instant (no clock). Locker 0 always reads as 0.
 
-    assign rs1_data = rs1_addr == 5'd0 ? 32'd0 : regs[rs1_addr];
-    assign rs2_data = rs2_addr == 5'd0 ? 32'd0 : regs[rs2_addr];
+    assign rs1_data = (rs1_addr == 5'd0) ? 32'd0 : regs[rs1_addr];
+    assign rs2_data = (rs2_addr == 5'd0) ? 32'd0 : regs[rs2_addr];
 
 endmodule
 

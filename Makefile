@@ -11,13 +11,14 @@ TEST ?= adder
 WAVES ?= 0
 
 # Every test, in the order the book builds them.
-TESTS = adder alu
+TESTS = adder alu regfile
 
 # The source files each test needs. Packages must come first.
 PKG = rtl/rv32i_pkg.sv
 
 SRCS_adder = rtl/adder.sv
 SRCS_alu = $(PKG) rtl/alu.sv
+SRCS_regfile = rtl/regfile.sv
 
 ifeq ($(SRCS_$(TEST)),)
   $(error Unkown TEST '$(TEST)')
